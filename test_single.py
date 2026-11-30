@@ -11,7 +11,8 @@ print(f"RX Subdev Spec: {rx_spec.to_string()}")
 print("rx_spec", rx_spec)
 print()
 # print("type", type(rx_spec)) it is of type class uhd.libpyuhd.usurp.subdev_spec
-print("to_pp_string function", rx_spec.to_pp_string())
+print(f"sub_dev: {rx_spec.subdev_spec_t()}")
+print(f"to_pp_string: {rx_spec.to_pp_string()}")
 
 
 # import loopback_testing as lt
