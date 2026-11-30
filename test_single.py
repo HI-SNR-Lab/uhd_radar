@@ -8,6 +8,7 @@ rx_spec = usrp.get_rx_subdev_spec(0)
 
 # Print the string representation
 print(f"RX Subdev Spec: {rx_spec.to_string()}")
+print("rx_spec", rx_spec)
 
 
 # import loopback_testing as lt
