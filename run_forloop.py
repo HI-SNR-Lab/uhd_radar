@@ -33,18 +33,19 @@ if(step == None):
     print("Missing step for frequencies")
     exit(1)
 
-# Figure out if using channel 0 or channel 1
-usrp = uhd.usrp.MultiUSRP("")
-rx_spec = usrp.get_rx_subdev_spec(0)
-string_spec = str(rx_spec) # String version of the specs to use regex on to get the channel
-channel = re.findall(r"\bChannel\s+(\d+)", string_spec) 
-if channel == 0:
-    frontend = 'RF0' #Using RF0
-if channel == 1:
-    frontend = 'RF1' #Using RF1
-else:
-    frontend = 'RF0' #If whatever reason channel doesn't give a value, just default to using RF0 config
+# # Figure out if using channel 0 or channel 1
+# usrp = uhd.usrp.MultiUSRP("")
+# rx_spec = usrp.get_rx_subdev_spec(0)
+# string_spec = str(rx_spec) # String version of the specs to use regex on to get the channel
+# channel = re.findall(r"\bChannel\s+(\d+)", string_spec) 
+# if channel == 0:
+#     frontend = 'RF0' #Using RF0
+# if channel == 1:
+#     frontend = 'RF1' #Using RF1
+# else:
+#     frontend = 'RF0' #If whatever reason channel doesn't give a value, just default to using RF0 config
 
+frontend = 'RF0'
 yaml = ym()                         # Always use safe load if not dumping
 with open(args.yaml_file) as stream:
    config = yaml.load(stream)
