@@ -51,7 +51,7 @@ with open(args.yaml_file) as stream:
 
 for i in range(int(config[frontend]['freq']), end_freq, step):
     # The first time it runs, the edited frequency will still be the starting frequency
-    config['frontend']['freq'] = i
+    config[frontend]['freq'] = i
     with open(args.yaml_file, "w") as stream:
         config = yaml.dump(config, stream)
     with open(yaml_file) as stream:
