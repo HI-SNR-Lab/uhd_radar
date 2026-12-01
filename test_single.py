@@ -12,16 +12,23 @@ parser.add_argument("step", nargs='?',
     help="space between each frequency")
 args = parser.parse_args()
 yaml_file = args.yaml_file
-end_freq = args.end_freq
-step = args.step
+end_freq = int(args.end_freq)
+step = int(args.step)
 
 #open it the first time to get the first frequency
 yaml = ym()                         
 with open(yaml_file) as stream:
    config = yaml.load(stream)
 
-start_freq = 
-for i in range()
+start_freq = int(config["RF0"]['freq'])
+for i in range(start_freq, end_freq, step):
+   print("current freq", config["RF0"]['freq'])
+   config['RF0']['freq'] = i
+   with open(args.yaml_file, "w") as stream:
+      config = yaml.dump(config, stream)
+   with open(yaml_file) as stream:
+      config = yaml.load(stream)
+   print("new freq", config['RF0']['freq'])
 
 
 
