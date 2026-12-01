@@ -49,7 +49,7 @@ yaml = ym()                         # Always use safe load if not dumping
 with open(args.yaml_file) as stream:
    config = yaml.load(stream)
 
-for i in range(int(config['frontend']['freq']), end_freq, step):
+for i in range(int(config[frontend]['freq']), end_freq, step):
     # The first time it runs, the edited frequency will still be the starting frequency
     config['frontend']['freq'] = i
     with open(args.yaml_file, "w") as stream:
@@ -58,7 +58,7 @@ for i in range(int(config['frontend']['freq']), end_freq, step):
         config = yaml.load(stream)
     
     runner = RadarProcessRunner(yaml_file)
-    print("Setup for frequency", config['frontend']['freq'], "Using frontend", frontend)
+    print("Setup for frequency", config[frontend]['freq'], "Using frontend", frontend)
     runner.setup()
     runner.run()
     signal.signal(signal.SIGINT, sigint_handler)
