@@ -96,7 +96,7 @@ void Sdr::createUsrp(){
   cout << boost::format("Creating the usrp device with: %s...")
     % device_args << endl; 
   usrp = uhd::usrp::multi_usrp::make(device_args);
-  cout << boost::format("TX/RX Device: %s") % usrp->get_pp_string() << endl;
+  cout << "START OF INFORMATION" << boost::format("TX/RX Device: %s") % usrp->get_pp_string() << "END OF INFORMATION" <<endl;
 
   // Lock mboard clocks
   usrp->set_clock_source(clk_ref);
@@ -127,10 +127,6 @@ void Sdr::setupUsrp(){
   usrp->set_tx_subdev_spec(subdev);
   }
   usrp->set_rx_subdev_spec(subdev);
-
-  size_t mboard = 0;
-  uhd::usrp::subdev_spec_t rx_spec = usrp->get_rx_subdev_spec(mboard);
-  cout << "RX SPECS STARTING HERE: " << rx_spec.to_string() << "ENDED" << endl;
 
   // set master clock rate
   usrp->set_master_clock_rate(clk_rate);
