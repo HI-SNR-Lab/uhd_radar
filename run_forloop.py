@@ -15,8 +15,8 @@ parser.add_argument("step", nargs='?',
     help="space between each frequency")
 args = parser.parse_args()
 yaml_file = args.yaml_file
-end_freq = args.end_freq
-step = args.step
+end_freq = int(args.end_freq)
+step = int(args.step)
 
 # Figure out if using channel 0 or channel 1
 usrp = uhd.usrp.MultiUSRP("")
@@ -35,7 +35,14 @@ with open(args.yaml_file) as stream:
    config = yaml.load(stream)
 
 if is_RF0:
-    for i in range(config['RF0']['freq'], end_freq, step)
+    for i in range(int(config['RF0']['freq']), end_freq, step):
+        
+        config['RF0']['freq'] = i
+        with open(args.yaml_file, "w") as stream:
+            config = yaml.dump(config, stream)
+        with open(yaml_file) as stream:
+            config = yaml.load(stream)
+        print("new freq", config['RF0']['freq'])
 # print("matches but index", channel[0])
 # print("matches but the whole thing", channel)
 
