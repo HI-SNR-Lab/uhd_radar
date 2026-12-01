@@ -160,10 +160,10 @@ def main(prefix):
     plot_matched(matched, sample_rate, tx=chirp, velocity_factor=2/3, loopback=True, coax_length=50)
     plot_raw_matched(matched, sample_rate, tx=chirp)
 
-    if (len(rx) != len(chirp)):
-        difference = len(rx) - len(chirp)
-        zero_array = np.zeros(int(difference))
-        new_tx = np.concatenate((zero_array, chirp))
+    if (len(rx) != len(chirp)): # If the receive length is not equal the transmit length
+        difference = len(rx) - len(chirp) # Figure out how many extra zeros we need
+        zero_array = np.zeros(int(difference)) # Make an array of zeros
+        new_tx = np.concatenate((chirp, zero_array)) # Add it to the back of the transmit chirp
         plot_compress(rx, new_tx, sample_rate)
     else: 
         plot_compress(rx, chirp, sample_rate)
