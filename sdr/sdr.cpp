@@ -130,7 +130,7 @@ void Sdr::setupUsrp(){
 
   size_t mboard = 0;
   uhd::usrp::subdev_spec_t rx_spec = usrp->get_rx_subdev_spec(mboard);
-  cout << "RX Subdev Spec: " << rx_spec.to_string() << endl;
+  cout << "RX SPECS STARTING HERE: " << rx_spec.to_string() << "ENDED" << endl;
 
   // set master clock rate
   usrp->set_master_clock_rate(clk_rate);
