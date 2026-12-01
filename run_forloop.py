@@ -58,7 +58,7 @@ for i in range(int(config['frontend']['freq']), end_freq, step):
         config = yaml.load(stream)
     
     runner = RadarProcessRunner(yaml_file)
-    print("Setup for frequency", config['frontend']['freq'])
+    print("Setup for frequency", config['frontend']['freq'], "Using frontend", frontend)
     runner.setup()
     runner.run()
     signal.signal(signal.SIGINT, sigint_handler)
