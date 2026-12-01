@@ -16,7 +16,7 @@ print("string version")
 print(string_spec)
 channel = re.findall(r"\bChannel\s+(\d+)", string_spec) 
 
-print("matches but index", channel[0], channel[1])
+print("matches but index", channel[0])
 print("matches but the whole thing", channel)
 
 
