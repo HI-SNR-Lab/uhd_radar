@@ -97,6 +97,7 @@ void Sdr::createUsrp(){
     % device_args << endl; 
   usrp = uhd::usrp::multi_usrp::make(device_args);
   cout << boost::format("TX/RX Device: %s") % usrp->get_pp_string() << endl;
+  cout << "RX Channel Information: " << Sdr::getRxChannels() << endl;
 
   // Lock mboard clocks
   usrp->set_clock_source(clk_ref);
