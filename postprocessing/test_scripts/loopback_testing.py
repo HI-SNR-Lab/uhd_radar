@@ -132,6 +132,19 @@ def second_parabola_peak(ranges, magnitude, expected_idx=20):
                 print(f"Second parabola peak: {p_root[0]:.3f} m")
         
                 return 
+
+def noise_level(ranges, magnitude):
+    print("ranges length", len(ranges))
+    avg = []
+    for i in range(0,len(ranges),1):
+        if(i != len(magnitude)-1):
+            print("index", i)
+            print("lenth of magnitude", len(magnitude))
+            avg.append((magnitude[i]+magnitude[i+1])/2)
+        else:
+            avg.append(magnitude[i])
+    plt.plot(ranges, avg, '-g')
+
                 
 
 def plot_matched(matched, sample_rate, tx=None, velocity_factor=2/3, loopback=True, coax_length=None, zero_sample_idx=159):
@@ -186,7 +199,8 @@ def plot_matched(matched, sample_rate, tx=None, velocity_factor=2/3, loopback=Tr
     plt.ylabel("Normalized Amplitude")
     plt.grid()   
 
-    second_parabola_peak(ranges, magnitude, expected_idx)   
+    second_parabola_peak(ranges, magnitude, expected_idx)  
+    noise_level(ranges,magnitude) 
 
     # If expected physical length is provided, mark it on the plot
     if coax_length is not None:
