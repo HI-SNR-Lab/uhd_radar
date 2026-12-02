@@ -30,10 +30,7 @@ if(end_freq == None):
     print("Missing ending frequency")
     exit(1)
 if(step == None):
-    print("Missing step for frequencies")
-    exit(1)
-if(int(step) == 0):
-    print("Step frequency can't be zero")
+    print("Missing step for frequencies or step can't be 0")
     exit(1)
 
 # Need to read what the first frequency is for other error checking so need to load the file
