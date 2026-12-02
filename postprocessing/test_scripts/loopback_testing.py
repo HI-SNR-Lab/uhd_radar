@@ -142,13 +142,18 @@ def noise_level(ranges, magnitude):
     max_ranges = []
     # First we keep comparing points with the next point because we want a minimum
     # So the current point should be less than the next point
-    for i in range(1, len(magnitude)-1,1):
+    for i in range(1, int(len(magnitude)/3),1):
         if(magnitude[i-1] > magnitude[i] and magnitude[i] < magnitude[i+1]):
             min_magnitude.append(magnitude[i])
             min_ranges.append(ranges[i])
         if(magnitude[i-1] < magnitude[i] and magnitude[i] > magnitude[i+1]):
             max_magnitude.append(magnitude[i])
             max_ranges.append(ranges[i])
+    for j in range(0, len(min_magnitude),1):
+        avg.append(max_magnitude[j]-min_magnitude[j])
+    average_peak = sum(avg)/len(avg)
+    
+    print("average peak", average_peak)
     plt.plot(max_ranges,max_magnitude, 'ro')
     plt.plot(min_ranges,min_magnitude, 'ro')
         
