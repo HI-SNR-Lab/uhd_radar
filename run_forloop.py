@@ -32,11 +32,22 @@ if(end_freq == None):
 if(step == None):
     print("Missing step for frequencies")
     exit(1)
+if(step == 0):
+    print("Step frequency can't be zero")
+    exit(1)
 
+# Need to read what the first frequency is for other error checking so need to load the file
 frontend = 'RF0' # Assuming using RF0 frontend configuration
 yaml = ym()                         # Always use safe load if not dumping
 with open(args.yaml_file) as stream:
    config = yaml.load(stream)
+
+if(int(config[frontend]['freq']) == int(end_freq)):
+    print("Starting and stopping frequencies are equal. The range function will not work. Did you mean to just use run.py?")
+    exit(1)
+if(int(config[frontend]['freq']) > int(end_freq)):
+    print("Stop frequency is less than start frequency. The range function will not work.")
+    exit(1)
 
 for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
     # The first time it runs, the edited frequency will still be the starting frequency
