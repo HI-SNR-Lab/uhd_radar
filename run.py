@@ -133,7 +133,7 @@ class RadarProcessRunner():
         self.uhd_process = subprocess.Popen(["./radar", self.yaml_filename], stdout=subprocess.PIPE, bufsize=1, close_fds=True, text=True, cwd="sdr/build")
 
         for line in self.uhd_process.stdout:
-            print(line)
+            print(line.rstrip("\n"))
             match = re.search(r"RX Channel:\s*(\d+)", line)
             if match:
                 channel = match.group(1)
