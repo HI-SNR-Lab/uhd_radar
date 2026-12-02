@@ -20,8 +20,8 @@ parser.add_argument("step", nargs='?',
     help="space between each frequency")
 args = parser.parse_args()
 yaml_file = args.yaml_file
-end_freq = int(args.end_freq)
-step = int(args.step)
+end_freq = args.end_freq
+step = args.step
 
 if(yaml_file == None):
     print("Missing the first config file")
@@ -38,7 +38,7 @@ yaml = ym()                         # Always use safe load if not dumping
 with open(args.yaml_file) as stream:
    config = yaml.load(stream)
 
-for i in range(int(config[frontend]['freq']), end_freq, step):
+for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
     # The first time it runs, the edited frequency will still be the starting frequency
     config[frontend]['freq'] = i
     with open(args.yaml_file, "w") as stream:
