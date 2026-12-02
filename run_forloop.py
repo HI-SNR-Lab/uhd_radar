@@ -63,6 +63,7 @@ for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
     runner.setup()
     print("THE SETUP IS COMPLETEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
     runner.run()
+    print("THE RUNNER IS COMPLETEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
     signal.signal(signal.SIGINT, sigint_handler)
     runner.wait()
     runner.stop()
