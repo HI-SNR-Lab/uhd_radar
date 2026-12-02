@@ -32,7 +32,7 @@ if(end_freq == None):
 if(step == None):
     print("Missing step for frequencies")
     exit(1)
-if(step == 0):
+if(int(step) == 0):
     print("Step frequency can't be zero")
     exit(1)
 
