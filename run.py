@@ -133,11 +133,12 @@ class RadarProcessRunner():
         self.uhd_process = subprocess.Popen(["./radar", self.yaml_filename], stdout=subprocess.PIPE, bufsize=1, close_fds=True, text=True, cwd="sdr/build")
 
         for line in self.uhd_process.stdout:
-            channel = re.findall(r"\bRX Channel:\s+(\d+)", line)
-            print("a")
-            print(line)
-            if channel[0] != None:
-                print("AAAAAAAAAAAAAAAAAAAAAAA", channel[0], channel[0], channel[0])
+            print(line, "AAAAAAAAAAAAAAAAAAA")
+            # channel = re.findall(r"\bRX Channel:\s+(\d+)", line)
+            # print("a")
+            # print(line)
+            # if channel[0] != None:
+            #     print("AAAAAAAAAAAAAAAAAAAAAAA", channel[0], channel[0], channel[0])
 
         self.uhd_output_reader_thread = threading.Thread(target=self.process_usrp_output, args=(self.uhd_process.stdout, open('uhd_stdout.log', 'w'), self.output_to_stdout))
         self.uhd_output_reader_thread.daemon = True # thread dies with the program
