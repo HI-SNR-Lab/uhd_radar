@@ -136,11 +136,11 @@ def second_parabola_peak(ranges, magnitude, expected_idx=20):
 def noise_level(ranges, magnitude):
     print("ranges length", len(ranges))
     avg = []
-    for i in range(0,len(ranges),1):
-        if(i != len(magnitude)-1):
+    for i in range(0,len(magnitude),1):
+        if(i != len(magnitude)-1 and (i != 0)):
             print("index", i)
             print("lenth of magnitude", len(magnitude))
-            avg.append((magnitude[i]+magnitude[i+1])/2)
+            avg.append((magnitude[i-1]+magnitude[i]+magnitude[i+1])/3)
         else:
             avg.append(magnitude[i])
     plt.plot(ranges, avg, '-g')
