@@ -8,6 +8,7 @@ import processing as pr
 import matplotlib.pyplot as plt
 from datetime import datetime
 from ruamel.yaml import YAML as ym
+import sdr
 
 def save_data(yaml_filename, extra_files={}, alternative_rx_samps_loc=None, num_files=1):
     # Initialize Constants
@@ -18,7 +19,13 @@ def save_data(yaml_filename, extra_files={}, alternative_rx_samps_loc=None, num_
     output_dir = config['FILES'].get('output_dir', 'data')
     save_loc = os.path.join(output_dir, config['FILES']['save_loc'])
     gps_loc = os.path.join(output_dir, config['FILES']['gps_loc'])
-    file_prefix = os.path.join(output_dir, datetime.now().strftime("%Y%m%d_%H%M%S") + "_f" + str(int(config['RF0']['freq']/(1e6))) + "e6")
+    channel = sdr.getRxChannels()
+    if channel == 0:
+        frontend = 'RF0'
+    if channel == 1:
+        frontend = 'RF1'
+    else: frontend = 'RF0'
+    file_prefix = os.path.join(output_dir, datetime.now().strftime("%Y%m%d_%H%M%S") + "_f" + str(int(config[frontend]['freq']/(1e6))) + "e6")
 
     print(f"Copying data to {file_prefix}...")
 
