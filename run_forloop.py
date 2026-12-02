@@ -36,11 +36,23 @@ if(int(step) == 0):
     print("ERROR: Step frequency can't be zero")
     exit(1)
 
-# Need to read what the first frequency is for other error checking so need to load the file
-frontend = 'RF0' # Assuming using RF0 frontend configuration
 yaml = ym()                         # Always use safe load if not dumping
 with open(args.yaml_file) as stream:
    config = yaml.load(stream)
+
+runner = RadarProcessRunner(yaml_file)
+runner.setup()
+channel = runner.run()
+signal.signal(signal.SIGINT, sigint_handler)
+runner.wait()
+runner.stop()
+
+if channel == 0:
+    frontend = 'RF0'
+if channel == 1: 
+    frontend = 'RF1'
+else: 
+    frontend = 'RF0' # Just assume RF0 is being used
 
 if(int(config[frontend]['freq']) == int(end_freq)):
     print("ERROR: Starting and stopping frequencies are equal. The range function will not work. Did you mean to just use run.py?")
@@ -49,22 +61,17 @@ if(int(config[frontend]['freq']) > int(end_freq)):
     print("ERROR: Stop frequency is less than start frequency. The range function will not work.")
     exit(1)
 
-runner = RadarProcessRunner(yaml_file)
-print("Setup for frequency", config[frontend]['freq'], "Using frontend", frontend)
-runner.setup()
-channel = runner.run()
-signal.signal(signal.SIGINT, sigint_handler)
-runner.wait()
-runner.stop()
-
-print("HELLO THE CHANNEL IS ", channel)
-
-for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
-    # The first time it runs, the edited frequency will still be the starting frequency
+for i in range(int(config[frontend]['freq']+int(step)), int(end_freq), int(step)):
     config[frontend]['freq'] = i
     with open(args.yaml_file, "w") as stream:
         config = yaml.dump(config, stream)
     with open(yaml_file) as stream:
         config = yaml.load(stream)
+    runner = RadarProcessRunner(yaml_file)
+    runner.setup()
+    channel = runner.run()
+    signal.signal(signal.SIGINT, sigint_handler)
+    runner.wait()
+    runner.stop()
 
     
