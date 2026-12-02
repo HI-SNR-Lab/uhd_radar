@@ -136,15 +136,22 @@ def second_parabola_peak(ranges, magnitude, expected_idx=20):
 def noise_level(ranges, magnitude):
     print("ranges length", len(ranges))
     avg = []
-    for i in range(0,len(magnitude),1):
-        if(i != len(magnitude)-1 and (i != 0)):
-            print("index", i)
-            print("lenth of magnitude", len(magnitude))
-            avg.append((magnitude[i-1]+magnitude[i]+magnitude[i+1])/3)
-        else:
-            avg.append(magnitude[i])
-    plt.plot(ranges, avg, '-g')
-
+    min_magnitude = []
+    min_ranges = []
+    max_magnitude = []
+    max_ranges = []
+    # First we keep comparing points with the next point because we want a minimum
+    # So the current point should be less than the next point
+    for i in range(1, len(magnitude)-1,1):
+        if(magnitude[i-1] > magnitude[i] and magnitude[i] < magnitude[i+1]):
+            min_magnitude.append(magnitude[i])
+            min_ranges.append(ranges[i])
+        if(magnitude[i-1] < magnitude[i] and magnitude[i] > magnitude[i+1]):
+            max_magnitude.append(magnitude[i])
+            max_ranges.append(ranges[i])
+    plt.plot(max_ranges,max_magnitude, 'ro')
+    plt.plot(min_ranges,min_magnitude, 'ro')
+        
                 
 
 def plot_matched(matched, sample_rate, tx=None, velocity_factor=2/3, loopback=True, coax_length=None, zero_sample_idx=159):
