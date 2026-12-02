@@ -49,6 +49,16 @@ if(int(config[frontend]['freq']) > int(end_freq)):
     print("ERROR: Stop frequency is less than start frequency. The range function will not work.")
     exit(1)
 
+runner = RadarProcessRunner(yaml_file)
+print("Setup for frequency", config[frontend]['freq'], "Using frontend", frontend)
+runner.setup()
+channel = runner.run()
+signal.signal(signal.SIGINT, sigint_handler)
+runner.wait()
+runner.stop()
+
+print("HELLO THE CHANNEL IS ", channel)
+
 for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
     # The first time it runs, the edited frequency will still be the starting frequency
     config[frontend]['freq'] = i
@@ -57,15 +67,4 @@ for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
     with open(yaml_file) as stream:
         config = yaml.load(stream)
 
-    print("GOING TO START THE SETUP")
-    runner = RadarProcessRunner(yaml_file)
-    print("Setup for frequency", config[frontend]['freq'], "Using frontend", frontend)
-    runner.setup()
-    print("THE SETUP IS COMPLETEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
-    runner.run()
-    print("THE RUNNER IS COMPLETEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
-    signal.signal(signal.SIGINT, sigint_handler)
-    runner.wait()
-    print("THE WAIT IS COMPLETEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
-    runner.stop()
-    print("THE STOP IS COMPLETEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
+    
