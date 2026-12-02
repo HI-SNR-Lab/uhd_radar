@@ -136,15 +136,14 @@ class RadarProcessRunner():
             match = re.search(r"RX Channel:\s*(\d+)", line)
             if match:
                 channel = match.group(1)
-                print("GOT ITTTTTTTTTTTT", channel, channel, channel)
-            print("a")
-            print(line)
-            
 
         self.uhd_output_reader_thread = threading.Thread(target=self.process_usrp_output, args=(self.uhd_process.stdout, open('uhd_stdout.log', 'w'), self.output_to_stdout))
         self.uhd_output_reader_thread.daemon = True # thread dies with the program
         self.uhd_output_reader_thread.start()
         self.is_running = True
+
+        return channel
+
 
     """
     Wait (up to `timeout` seconds, if not None) for the process to complete
