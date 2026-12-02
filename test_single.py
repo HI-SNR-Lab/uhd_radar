@@ -1,3 +1,11 @@
+start = 30
+stop = 40
+step = 20
+for i in range(start, stop, step):
+    print(i)
+
+
+'''
 import argparse
 import time
 
@@ -33,7 +41,7 @@ for i in range(start_freq, end_freq, step):
 
 
 print("filename", args.yaml_file)
-
+'''
 
 
 '''
