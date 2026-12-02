@@ -24,16 +24,16 @@ end_freq = args.end_freq
 step = args.step
 
 if(yaml_file == None):
-    print("Missing the first config file")
+    print("ERROR: Missing the first config file")
     exit(1)
 if(end_freq == None):
-    print("Missing ending frequency")
+    print("ERROR: Missing ending frequency")
     exit(1)
 if(step == None):
-    print("Missing step for frequencies")
+    print("ERROR: Missing step for frequencies")
     exit(1)
 if(int(step) == 0):
-    print("Step frequency can't be zero")
+    print("ERROR: Step frequency can't be zero")
     exit(1)
 
 # Need to read what the first frequency is for other error checking so need to load the file
@@ -43,10 +43,10 @@ with open(args.yaml_file) as stream:
    config = yaml.load(stream)
 
 if(int(config[frontend]['freq']) == int(end_freq)):
-    print("Starting and stopping frequencies are equal. The range function will not work. Did you mean to just use run.py?")
+    print("ERROR: Starting and stopping frequencies are equal. The range function will not work. Did you mean to just use run.py?")
     exit(1)
 if(int(config[frontend]['freq']) > int(end_freq)):
-    print("Stop frequency is less than start frequency. The range function will not work.")
+    print("ERROR: Stop frequency is less than start frequency. The range function will not work.")
     exit(1)
 
 for i in range(int(config[frontend]['freq']), int(end_freq), int(step)):
