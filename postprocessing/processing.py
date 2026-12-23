@@ -195,7 +195,7 @@ def pulse_compress(radar_data, chirp, fs, upsampling=1, zero_sample_idx=0):
 # title       - the title of the signal (eg. TX chirp)
 # sample_rate - the sampling rate of the signal
 def plotChirpVsTime (signal, title, sample_rate):
-    "Plot a transmitted or received signal versus time."
+    """Plot a transmitted or received signal versus time."""
     n_rx_samps = np.shape(signal)[0]
     rx_time = np.zeros(n_rx_samps)
     for x in range(n_rx_samps):
@@ -215,7 +215,7 @@ def plotChirpVsTime (signal, title, sample_rate):
 # signal      - an array of samples to plot (complex)
 # title       - the title of the signal (eg. TX chirp)
 def plotChirpVsSample (signal, title):
-    "Plot a transmitted or received signal versus sample."        
+    """Plot a transmitted or received signal versus sample."""        
     fig, axs = plt.subplots(2)
     fig.suptitle(title)
     axs[0].set(xlabel='Sample', ylabel='Real Voltage')
@@ -231,7 +231,7 @@ def plotChirpVsSample (signal, title):
 # direct_start - start search for direct path peak at this sample (sample)
 # describe     - whether to include a text description as code executes
 def findDirectPath (correl_sig, direct_start, describe=True):
-    "Find the direct path peak of a cross-correlated signal."
+    """Find the direct path peak of a cross-correlated signal."""
     
     if (describe): print("--- Searching for direct path peak ---")
     if (describe): print("\tStarting search for direct path peak at sample %d." % direct_start)
@@ -251,7 +251,7 @@ def findDirectPath (correl_sig, direct_start, describe=True):
 # sig_speed   - the speed of the signal through the medium (eg. 3e8) (m/s)
 # describe    - whether to include a text description as code executes
 def findEcho (correl_sig, sample_rate, dir_peak, echo_start, sig_speed, describe=True):
-    "Find strongest echo in a correlated signal starting 'echo_start' samples past the direct path peak."
+    """Find strongest echo in a correlated signal starting 'echo_start' samples past the direct path peak."""
     if (describe): print("--- Searching for echo peak based on sample ---")
     if (describe): print("\tStarting search for echo peak at sample %d." % (dir_peak + echo_start))
     relevant_ech_s = correl_sig[(dir_peak + echo_start):]         
