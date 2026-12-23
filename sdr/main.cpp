@@ -90,12 +90,10 @@ void handleRxBuffer(size_t n_samps_in_rx_buff, rx_metadata_t& rx_md, Chirp& chir
  * @brief Writes received RX data to file if enough pulses have been received
  * 
  * Checks if the number of pulses received is enough to write a full sample_sum to the file, only if enough error-free pulses have been received.
- * @param pulses_received Total number of pulses received
- * @param error_count Total number of errors encountered
- * @param last_pulse_num_written Last pulse number written to the file
  * @param chirp Chirp object containing parameters for the chirp
  * @param sample_sum Vector containing the sum of error-free RX pulses
  * @param outfile Output file stream to write the RX data
+ * @note Reads the global counters pulses_received, error_count and last_pulse_num_written, and sets last_pulse_num_written after a write.
  * @return Returns true if the data was successfully written to the file, false otherwise signaling error
  */
 bool checkForFullSampleSum(Chirp& chirp, vector<complex<float>>& sample_sum, ofstream& outfile) {
@@ -127,7 +125,7 @@ bool checkForFullSampleSum(Chirp& chirp, vector<complex<float>>& sample_sum, ofs
  * @param outfile Output file stream to write the RX data
  * @param current_filename Current filename for the output file
  * @param save_file_index Index of the current file being saved
- * @param last_pulse_num_written Last pulse number written to the file
+ * @note Reads the global last_pulse_num_written, and the global save_loc for the name of the next file.
  */
 void splitOutputFiles(Chirp& chirp, ofstream& outfile, string& current_filename, int& save_file_index) {
   if ( (chirp.getMaxChirpsPerFile() > 0) && (int(last_pulse_num_written / chirp.getMaxChirpsPerFile()) > save_file_index)) {
@@ -157,10 +155,8 @@ void splitOutputFiles(Chirp& chirp, ofstream& outfile, string& current_filename,
  * @param gps_stream GPS stream descriptor for closing the GPS file
  * @param outfile Output file stream to close
  * @param current_filename Current filename for the output file
- * @param error_count Total number of errors encountered during the RX process
- * @param last_pulse_num_written Last pulse number written to the file
- * @param pulses_received Total number of pulses received during the RX process
  * @param transmit_thread Thread group for the transmit worker
+ * @note Prints the global counters error_count, last_pulse_num_written and pulses_received.
  */
 void wrapUp(boost::asio::posix::stream_descriptor& gps_stream, ofstream& outfile, string& current_filename, boost::thread_group& transmit_thread) {
   cout << "[RX] Closing output file." << endl;
